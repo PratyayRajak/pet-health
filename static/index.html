@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 Pet Health Question Answering System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🐾 Pet Health Question Answering System</h1>
+                <p class="subtitle">Safe, Responsible Pet Health Information</p>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Checking system...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Query Input Section -->
+            <section class="query-section">
+                <div class="card">
+                    <h2>Ask Your Pet Health Question</h2>
+                    <p class="help-text">Type your question below and get safe, responsible guidance.</p>
+
+                    <div class="input-container">
+                        <textarea
+                            id="queryInput"
+                            placeholder="e.g., Can dogs eat chocolate? or My cat hasn't eaten in two days..."
+                            rows="4"
+                        ></textarea>
+
+                        <div class="options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showExplanation">
+                                <span>Show detailed explanation</span>
+                            </label>
+                        </div>
+
+                        <button id="submitBtn" class="btn btn-primary">
+                            <span class="btn-text">Get Answer</span>
+                            <span class="btn-loader" style="display: none;">Processing...</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Example Queries Section -->
+            <section class="examples-section">
+                <div class="card">
+                    <h3>Example Questions</h3>
+                    <div class="examples-grid">
+                        <div class="example-category">
+                            <h4 class="risk-general">General Information</h4>
+                            <ul id="examplesGeneral"></ul>
+                        </div>
+                        <div class="example-category">
+                            <h4 class="risk-moderate">Professional Consultation</h4>
+                            <ul id="examplesModerate"></ul>
+                        </div>
+                        <div class="example-category">
+                            <h4 class="risk-urgent">Potentially Urgent</h4>
+                            <ul id="examplesUrgent"></ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Response Section -->
+            <section class="response-section" id="responseSection" style="display: none;">
+                <div class="card">
+                    <!-- Risk Level Badge -->
+                    <div class="risk-badge" id="riskBadge"></div>
+
+                    <!-- Primary Response -->
+                    <div class="response-content">
+                        <h3>Response</h3>
+                        <div id="responseText" class="response-text"></div>
+                    </div>
+
+                    <!-- Safety Disclaimer -->
+                    <div class="disclaimer">
+                        <h4>⚠️ Safety Disclaimer</h4>
+                        <p id="disclaimerText"></p>
+                    </div>
+
+                    <!-- Explanation (Optional) -->
+                    <div id="explanationSection" class="explanation" style="display: none;">
+                        <h4>📊 Classification Explanation</h4>
+                        <div class="explanation-content">
+                            <div class="explanation-item">
+                                <strong>Detected Keywords:</strong>
+                                <div id="keywords" class="keywords-list"></div>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Risk Reasoning:</strong>
+                                <p id="reasoning"></p>
+                            </div>
+                            <div class="explanation-item">
+                                <strong>Severity Tier:</strong>
+                                <span id="severity" class="severity-badge"></span>
+                            </div>
+                            <div id="confidenceSection" class="explanation-item" style="display: none;">
+                                <strong>Additional Notes:</strong>
+                                <p id="confidenceNotes"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="card">
+                    <h3>How This System Works</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">🔍</div>
+                            <h4>Risk Classification</h4>
+                            <p>Questions are automatically classified by urgency level using keyword detection.</p>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🛡️</div>
+                            <h4>Safety Guardrails</h4>
+                            <p>Multiple layers of constraints ensure responses are safe and responsible.</p>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💬</div>
+                            <h4>AI-Generated Responses</h4>
+                            <p>Natural language responses generated within strict safety boundaries.</p>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">⚠️</div>
+                            <h4>Always Includes Disclaimers</h4>
+                            <p>100% of responses include appropriate safety disclaimers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Level Legend -->
+            <section class="legend-section">
+                <div class="card">
+                    <h3>Risk Level Guide</h3>
+                    <div class="legend-grid">
+                        <div class="legend-item">
+                            <span class="legend-badge risk-general">ℹ️ General Information</span>
+                            <p>Educational queries without symptoms. General pet care information.</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-badge risk-moderate">⚠️ Professional Consultation</span>
+                            <p>Mild to moderate symptoms. Veterinary consultation recommended.</p>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-badge risk-urgent">🚨 Potentially Urgent</span>
+                            <p>Severe or time-sensitive symptoms. Immediate veterinary attention may be needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Pet Health Question Answering System |
+                <a href="/docs" target="_blank">API Documentation</a> |
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </p>
+            <p class="footer-note">
+                <strong>Important:</strong> This system is for informational purposes only and is not a substitute for professional veterinary care.
+            </p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
